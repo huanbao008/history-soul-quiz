@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f0e6"><meta name="description" content="40道生活情境题，测出你的本命历史人物。"><title>测一测｜你的灵魂对应哪位历史人物</title><style>
+:root{font-family:system-ui,-apple-system,"Microsoft YaHei",sans-serif;color:#292c29;background:#f6f0e6}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 10% 10%,#f1d9c7,transparent 32%),radial-gradient(circle at 90% 85%,#dcebdc,transparent 35%),#f6f0e6}main{max-width:730px;margin:auto;padding:24px 16px;min-height:100vh;display:grid;align-items:center}.card{background:#fffdf9;border:1px solid #fff;border-radius:28px;box-shadow:0 20px 60px #59432b16;padding:clamp(26px,6vw,52px)}.tag{color:#a75440;font-size:.85rem;font-weight:800;letter-spacing:.1em}h1{font-size:clamp(2.2rem,8vw,3.8rem);line-height:1.2;letter-spacing:-.05em;margin:20px 0}h2{font-size:clamp(1.5rem,5vw,2rem);line-height:1.4;margin:30px 0}h3{color:#a75440;font-size:1rem;margin:0 0 8px}p{line-height:1.8}button{font:inherit;cursor:pointer}.button{border:0;border-radius:14px;background:#a75440;color:white;font-weight:800;padding:14px 23px}.button:hover{background:#88432f}.button:active,.choice:active{transform:scale(.98)}.secondary{background:#f2e1d7;color:#854b39}.secondary:hover{background:#e8d3c6}.muted{color:#697069}.intro{font-size:1.1rem}.chips{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0}.chips span{border:1px solid #e9e0d4;border-radius:99px;padding:5px 12px;font-size:.85rem;color:#697069}.screen{display:none}.screen.active{display:block}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.progress{height:9px;background:#ebe7dd;border-radius:99px;margin:16px 0 35px;overflow:hidden}.progress i{display:block;height:100%;background:#729475;width:0;transition:width .2s}.options{display:grid;gap:12px}.choice{width:100%;padding:16px;text-align:left;border-radius:15px;border:1.5px solid #e5e0d8;background:white;color:#292c29;line-height:1.55}.choice:hover,.choice.selected{border-color:#729475;background:#eef5ee}.bottom{margin-top:28px}.plain{border:0;background:none;color:#697069;padding:10px 0}.plain:disabled{opacity:.35}.result-name{font-size:clamp(3rem,11vw,5rem);margin:8px 0}.role{color:#628066;font-weight:800}.block{border-top:1px solid #e9e0d4;margin-top:24px;padding-top:20px}.slogan{background:#eaf2e9;border-radius:16px;padding:18px;color:#426b4a;font-weight:800;margin:28px 0}.actions{display:flex;flex-wrap:wrap;gap:10px}.small{font-size:.8rem;color:#858981;margin-top:24px}
+</style></head><body><main><section class="card screen active" id="home"><div style="font-size:3rem">✦</div><div class="tag">一份不考历史的趣味人格测试</div><h1>测一测｜你的灵魂对应哪位历史人物</h1><p class="intro muted">从点外卖、回消息到临场救场，看看日常选择里藏着哪位古人的气质。</p><div class="chips"><span>40 道生活情境题</span><span>无需历史知识</span><span>答完即出结果</span></div><button class="button" id="start">开始测试</button></section><section class="card screen" id="quiz"><div class="row"><span class="tag">凭第一感觉选就好</span><strong id="count">1 / 40</strong></div><div class="progress" role="progressbar" aria-label="答题进度" aria-valuemin="0" aria-valuemax="40" aria-valuenow="0"><i id="bar"></i></div><h2 id="question"></h2><div class="options" id="options"></div><div class="row bottom"><button class="plain" id="back">上一题</button><span class="muted" id="hint" style="font-size:.85rem">选择后自动进入下一题</span><button class="button" id="submit" hidden>查看结果</button></div></section><section class="card screen" id="result"><div class="tag">你的专属结果 · 可以截图分享</div><p class="muted" style="margin-top:24px">你的本命历史人物</p><h1 class="result-name" id="name"></h1><div class="role" id="role"></div><div class="block"><h3>为什么是你</h3><p id="why"></p></div><div class="block"><h3>你的宝藏特质 & 小彩蛋</h3><p id="gift"></p></div><div class="slogan" id="slogan"></div><div class="actions"><button class="button" id="copy">复制分享文案</button><button class="button secondary" id="restart">重新测试</button></div><p class="small">趣味气质匹配，仅取人物广为人知的精神特质作联想，不评价历史功过。</p></section></main><script>
+const dims=['谋','行','文','情','游','稳'];
+const data=[
+['朋友临时约你半小时后见，你会？','先确认路线和天气','抓起东西就出门','发个有趣表情包','问问对方是不是有心事'],
+['大家点餐迟迟定不下来，你会？','列几家店供大家选','提议一家没吃过的','把选择过程聊成综艺','先问有没有人忌口'],
+['任务突然提前截止，你会？','重新排优先级','立刻动手边做边调','把大家的想法说清','找一个更巧的办法'],
+['陌生城市只剩一个下午，你会？','规划一条精华路线','随意走进小巷','找当地人聊聊','找个角落感受城市'],
+['朋友发来一句“没事”，你会？','想想前因后果再开口','直接打电话确认','发个轻松的梗','告诉对方随时能找你'],
+['做成一件很棒的事，你最期待？','有人看懂背后的巧思','有人邀你再做一件','有人真诚地被打动','有人说有你真安心'],
+['周末突然空出一天，你会？','列一张愉快清单','马上出门找点新鲜事','随手创作点什么','慢慢待着给自己充电'],
+['群聊出现小误会，你会？','把事实捋清楚','及时说一句化解','用巧妙的话带回气氛','私下关心尴尬的人'],
+['收到意外的礼物，你会？','好奇对方怎么猜中的','当场用起来','说出它带来的画面','好好收着慢慢回味'],
+['面对一张空白便签，你会写？','接下来三步','一个新点子','一句想送人的话','一件不能忘的小事'],
+['同伴临场忘词，你会？','接一句帮他找思路','先顶上稳住场面','自然抛个包袱','给他鼓励的眼神'],
+['换条回家路线，对你来说？','更省时就试试','也许碰到惊喜','路上能拍点东西','熟悉的路也很踏实'],
+['有人提出大胆想法，你会先？','想想落地的难点','问什么时候开始试','补个更有画面的版本','看看安静的人想说什么'],
+['聚会快结束时，你通常？','确认大家怎么回去','提议再去一个地方','说句让大家记住的话','记住某句真心话'],
+['你的桌面更可能？','东西各有位置','工具摊开随时开工','有点乱但各有故事','留块空地方看着舒服'],
+['学不会一项新技能，你会？','拆成小步骤','先多试几遍','换种有趣的方法','找懂的人聊经验'],
+['帮朋友选礼物，你会？','按收礼人的习惯推选','一起逛看到对的就买','挑一件能讲故事的','选耐用又有陪伴感的'],
+['电影结束后，你最先聊？','前后呼应的细节','最精彩的那一幕','一句难忘的台词','人物没说出口的感受'],
+['做一项长期计划，你会？','定阶段目标与备选方案','先开始再调整','给过程加入新玩法','找个同伴互相陪伴'],
+['你更喜欢收到哪种邀请？','想听听你的建议','这事少不了你','讲讲你的独特想法','有空来坐坐'],
+['原定安排取消了，你会？','利用空出的时间','临时去别的地方','做点小创作','安心慢下来'],
+['有人向你分享小秘密，你会？','记住他最在意的部分','需要时马上帮忙','说句恰好的理解','妥善放在心里'],
+['走进一家新店，你先注意？','动线和用心设计','值得立刻试的招牌','颜色音乐和气氛','店员与客人的相处'],
+['与朋友意见不同，你会？','确认分歧究竟在哪','建议试一次看看','换个比喻表达','先听完对方想法'],
+['给生活加一个按钮，你想要？','看清全局','立即出发','灵感来啦','慢一点'],
+['团队来了新人，你会？','告诉他关键的信息','带他做件小事','帮他融进聊天','留意他不便问的事'],
+['你更容易收藏？','讲清复杂问题的文章','看完想试的教程','一句动人的表达','让人平静的片段'],
+['家里突然停电十分钟，你会？','找手电确认情况','去看看外面','点盏灯感受气氛','坐下来聊会儿天'],
+['朋友想尝试新事，你会？','帮他想第一步','说我陪你试','让想法更有画面','问他真正期待什么'],
+['旅行时遇上下雨，你会？','调整室内路线','穿雨具继续走','拍雨中的城市','找家小店听雨'],
+['临时被叫去主持，你会？','抓住流程和时间','上场靠反应带节奏','想个难忘的开场','让每个人舒服参与'],
+['整理旧物时最舍不得丢？','记着重要信息的纸','陪你完成事情的工具','能唤起故事的小物','重要的人送的物件'],
+['遇到一句喜欢的话，你会？','想它为什么准确','拿它提醒自己行动','记下或改写','发给最懂的人'],
+['活动还缺最后一点准备，你会？','检查遗漏细节','主动补位','想个现场惊喜','照顾忙碌的伙伴'],
+['你最喜欢怎样开启一天？','知道最重要的事','先行动进入状态','听首歌找心情','安静地醒过来'],
+['朋友讲一个模糊的梦想，你会？','帮他画清轮廓','问能先试什么','想继续听这幅画面','珍惜他愿意分享'],
+['热闹场合里，你更可能？','观察有趣互动','拉人一起参与','抛出好话题','找人认真聊一会儿'],
+['计划完成后，你最想？','复盘好做法','庆祝后看下一站','把过程讲成故事','感谢同行的人'],
+['收到一张任意目的地的车票，你会？','研究最值得的一站','带上水就出发','想象会有的故事','邀请重要的人同行'],
+['一天结束，什么最让你满足？','复杂的事变清楚','想做的事真的发生','留下回味的瞬间','有人因你过得更好']
+];
+const maps=['谋稳','行游','文游','情稳','谋情','行稳','文情','情稳','谋文','行游','文情','稳情','谋行','行游','文游','稳情','谋行','行游','文情','情稳','谋行','行稳','文游','稳情','谋稳','行游','文游','情稳','谋情','行情','文游','稳情','谋游','行稳','文情','情稳','谋行','行文','文游','情稳'];
+const people=[
+['诸葛亮','谋士型 · 把复杂变清楚的人','你总能在别人被线头绕住时，先找到最重要的那根。你习惯多想一步，是想让身边的人走得更稳。','隐藏技能：提前看见问题，也提前备好温柔的解法。小彩蛋：别人说“随便”时，你脑中已有三个方案。','脑中有地图，心里有同行的人。','谋稳情'],
+['李白','诗人型 · 自带旷野感的人','相同的路，别人看见日常，你容易发现风、光和意外的浪漫。你珍惜自由，也愿意分享美好。','宝藏特质：让普通日子突然有了诗意。小彩蛋：“随便走走”常能走出值得讲的故事。','风一吹，灵感就出发。','文游行'],
+['苏轼','文人型 · 把日子过出滋味的人','你认真感受生活，也能给生活留一点笑意。变化来时，你会慢慢找到新的趣味。','隐藏技能：把“今天还行”过成“今天挺有意思”。小彩蛋：你随口一句话，朋友可能记很久。','把日常，过成值得回味的篇章。','文情游'],
+['花木兰','将领型 · 温柔又有行动力的人','对在意的人和事，你愿意实实在在地站出来。关键时刻你很能扛事，也记得自己为何出发。','宝藏特质：有力量，也有分寸。小彩蛋：大家说“幸好有你”时，你通常已经把事做完了。','心有牵挂，脚步照样坚定。','行情稳'],
+['岳飞','将领型 · 让人信得过的人','你对重要的事有不轻易松手的认真。比起漂亮话，你更相信日复一日的行动。','隐藏技能：把坚持变成身边人的底气。小彩蛋：你嘴上说“还好”，其实默默准备了很久。','认真走的路，自有回响。','稳行情'],
+['武则天','掌局型 · 敢为自己开路的人','你不太愿意被现成答案困住。遇到复杂局面，你会观察、判断，拿出自己的主意。','宝藏特质：看见可能性后真的敢推动。小彩蛋：别人等时机，你已经开始创造时机。','有主见的人，会为自己开路。','谋行游'],
+['刘备','联结型 · 能把人聚在一起的人','你会认真看见人，也懂得一句合适的话、一次周到的照顾能让局面变得不同。','隐藏技能：让不同的人愿意坐下来想办法。小彩蛋：你记住的小细节，对方也记住了。','把人放在心上，自有同行者。','情稳谋'],
+['曹操','破局型 · 想得快也做得快的人','你擅长在变化中找机会。别人还在等条件齐备，你已看见能先走的一步。','宝藏特质：混乱时迅速抓住重点。小彩蛋：“我有个想法”通常意味着你也想好了做法。','局面在变，我也能走出新路。','谋行文'],
+['王维','隐士型 · 内心自有山水的人','你不需要时时热闹，也能感到生活充实。你留意细微的光与情绪，懂得给自己一点安静。','隐藏技能：给真正重要的感受留空间。小彩蛋：别人错过的美好，常被你悄悄收藏。','心里有山水，日子便有余韵。','稳游文'],
+['李清照','文人型 · 细腻又有韧性的人','你能捕捉到一晃而过的情绪和细节，也能把它们说得恰到好处。细腻是你的力量。','宝藏特质：给感受找到准确的名字。小彩蛋：朋友发一张照片，你能读出照片外的心情。','细腻是我的光，也是一种力量。','文情稳'],
+['郑和','探索型 · 世界越大越兴奋的人','你对未知有真诚的好奇，喜欢亲自看看、试试、认识新的人与事。','隐藏技能：把“没去过”变成“值得出发”。小彩蛋：查一个小问题，能打开十个新世界。','好奇心，就是我的航线。','游行谋'],
+['荆轲','侠客型 · 关键时刻敢迈步的人','你重视承诺，也珍惜人与人之间的信任。真到需要决定时，你会认真面对。','宝藏特质：把心里的热度化成行动。小彩蛋：你说“我来试试”，旁人也跟着有勇气。','心有热望，便敢向前。','行情游']
+];
+let answers=Array(40).fill(null),current=0,timer,person;const $=id=>document.getElementById(id);function screen(id){document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('active',e.id===id));scrollTo(0,0)}function render(){clearTimeout(timer);$('count').textContent=`${current+1} / 40`;let n=answers.filter(x=>x!==null).length;$('bar').style.width=n*2.5+'%';document.querySelector('.progress').setAttribute('aria-valuenow',n);$('question').textContent=data[current][0];$('options').replaceChildren();data[current].slice(1).forEach((s,i)=>{let b=document.createElement('button');b.className='choice'+(answers[current]===i?' selected':'');b.textContent=s;b.setAttribute('aria-pressed',answers[current]===i);b.onclick=()=>{answers[current]=i;render();if(current<39)timer=setTimeout(()=>{current++;render()},320)};$('options').append(b)});$('back').disabled=current===0;$('submit').hidden=n!==40;$('hint').textContent=n===40?'40 / 40 已完成':current===39?'最后一题啦':'选择后自动进入下一题'}
+$('start').onclick=()=>{render();screen('quiz')};$('back').onclick=()=>{if(current){current--;render()}};$('submit').onclick=()=>{if(answers.includes(null))return;let score=Object.fromEntries(dims.map(d=>[d,0]));answers.forEach((a,i)=>{let m=maps[i];let pair=[['谋','行','文','情'][a],m[a%2]];pair.forEach((d,j)=>score[d]+=j?0.55:1)});let len=Math.hypot(...dims.map(d=>score[d]));person=people.map((p,i)=>{let target=Object.fromEntries(dims.map(d=>[d,p[5].includes(d)?1:.15]));let tlen=Math.hypot(...dims.map(d=>target[d]));return{p,i,s:dims.reduce((v,d)=>v+score[d]/len*target[d]/tlen,0)}}).sort((a,b)=>b.s-a.s||a.i-b.i)[0].p;$('name').textContent=person[0];$('role').textContent=person[1];$('why').textContent=person[2];$('gift').textContent=person[3];$('slogan').textContent='“'+person[4]+'”';screen('result')};$('restart').onclick=()=>{answers.fill(null);current=0;screen('home')};$('copy').onclick=async()=>{let t=`我测出来的本命历史人物是${person[0]}！\n${person[4]}\n快来测测你是谁？`;try{await navigator.clipboard.writeText(t)}catch{let a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();document.execCommand('copy');a.remove()}$('copy').textContent='已复制 ✓';setTimeout(()=>$('copy').textContent='复制分享文案',1600)};
+</script></body></html>
+
